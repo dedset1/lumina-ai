@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <button class="icon-btn" id="btnNew" title="Новый чат">＋</button>
+      <button class="icon-btn" data-view="memory" title="Память">◈</button>
+      <button class="icon-btn" data-view="settings" title="Настройки">⚙</button>
+      <div class="rail-spacer"></div>
+      <div class="spark rail-spark"></div>
+    </aside>
+    <div class="workspace">
+      <header class="top">
+        <div class="brand-inline"><div class="spark"></div><span>Lumina</span></div>
+        <div class="top-meta" id="topMeta">облачный помощник</div>
+      </header>
+
+      <section id="view-chat" class="view active">
+        <div id="empty" class="empty">
+          <div class="spark big"></div>
+          <h1 id="greet">Привет</h1>
+          <p>Чем могу помочь сегодня?</p>
+          <div class="chips">
+            <button type="button" class="chip" data-q="Объясни простыми словами квантовые компьютеры">Объясни тему</button>
+            <button type="button" class="chip" data-q="Помоги составить план на день">План на день</button>
+            <button type="button" class="chip" data-q="Напиши короткое сообщение / текст">Напиши текст</button>
+          </div>
+        </div>
+        <div id="thread" class="thread hidden"></div>
+        <form id="composer" class="composer">
+          <div class="box">
+            <textarea id="input" rows="1" placeholder="Спроси Lumina…"></textarea>
+            <button type="submit" id="send">➤</button>
+          </div>
+          <p class="fine">Работает через Gemini. Память хранится в браузере телефона/ПК.</p>
+        </form>
+      </section>
+
+      <section id="view-memory" class="view pane">
+        <h2>Память</h2>
+        <p class="lead">Факты о тебе. Можно добавить вручную.</p>
+        <div class="toolbar">
+          <input id="factText" placeholder="Новый факт…" />
+          <button type="button" id="addFact" class="btn">Добавить</button>
+        </div>
+        <ul id="factList" class="cards"></ul>
+        <button type="button" id="clearMem" class="btn soft">Очистить память</button>
+      </section>
+
+      <section id="view-settings" class="view pane">
+        <h2>Настройки</h2>
+        <div class="banner accent">
+          <strong>Ключ Gemini (бесплатно, один раз)</strong>
+          <ol class="steps">
+            <li>Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
+            <li>Create API key → скопируй</li>
+            <li>Вставь сюда и сохрани</li>
+          </ol>
+          <label>API key
+            <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off" />
+          </label>
+          <label>Как тебя зовут
+            <input id="userName" placeholder="Имя" />
+          </label>
+          <label>О себе (постоянный контекст)
+            <textarea id="profile" rows="4" placeholder="Интересы, учёба, как отвечать…"></textarea>
+          </label>
+          <button type="button" id="saveSettings" class="btn">Сохранить</button>
+          <p id="settingsMsg" class="ok"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
