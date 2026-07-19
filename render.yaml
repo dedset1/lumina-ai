@@ -14,5 +14,3 @@ services:
         value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: GEMINI_API_KEY
         sync: false
-      - key: PORT
-        value: "8765"
