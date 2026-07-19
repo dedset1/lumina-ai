@@ -1,0 +1,11 @@
+{
+  "api_base": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "api_key": "",
+  "model": "gemini-2.0-flash",
+  "temperature": 0.75,
+  "max_tokens": 2048,
+  "user_name": "Пользователь",
+  "assistant_name": "Lumina",
+  "language": "ru",
+  "mode": "gemini"
+}

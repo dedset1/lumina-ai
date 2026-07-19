@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <button class="icon-btn" id="btnNew" title="Новый чат">＋</button>
+      <button class="icon-btn" data-view="memory" title="Память">◈</button>
+      <button class="icon-btn" data-view="profile" title="О себе">◎</button>
+      <button class="icon-btn" data-view="settings" title="Настройки">⚙</button>
+      <div class="rail-spacer"></div>
+      <div class="spark rail-spark" aria-hidden="true"></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="top">
+        <div class="brand-inline">
+          <div class="spark"></div>
+          <span id="appName">Lumina</span>
+        </div>
+        <div class="top-meta" id="topMeta">помощник с памятью</div>
+      </header>
+
+      <section id="view-chat" class="view active">
+        <div id="empty" class="empty">
+          <div class="spark big"></div>
+          <h1 id="greet">Привет</h1>
+          <p>Чем могу помочь сегодня?</p>
+          <div class="chips">
+            <button type="button" class="chip" data-q="Объясни простыми словами, как работает нейросеть">Объясни сложную тему</button>
+            <button type="button" class="chip" data-q="Помоги составить план на неделю">План на неделю</button>
+            <button type="button" class="chip" data-q="Напиши короткий текст / письмо по моей задаче">Напиши текст</button>
+            <button type="button" class="chip" data-q="Запомни: меня зовут… и мне важно…">Что-то запомнить</button>
+          </div>
+        </div>
+        <div id="thread" class="thread hidden"></div>
+        <form id="composer" class="composer">
+          <div class="box">
+            <textarea id="input" rows="1" placeholder="Спроси Lumina…"></textarea>
+            <button type="submit" id="send" aria-label="Отправить">➤</button>
+          </div>
+          <p class="fine">Ответы генерирует модель. Долгая память хранится у тебя на компьютере.</p>
+        </form>
+      </section>
+
+      <section id="view-memory" class="view pane">
+        <h2>Память</h2>
+        <p class="lead">Lumina сама сохраняет важное. Можно добавить вручную.</p>
+        <div class="toolbar">
+          <input id="factText" placeholder="Новый факт о тебе или задаче…" />
+          <select id="factCat">
+            <option value="profile">профиль</option>
+            <option value="preference">предпочтение</option>
+            <option value="project">проект</option>
+            <option value="people">люди</option>
+            <option value="task">задача</option>
+            <option value="other">другое</option>
+          </select>
+          <button type="button" id="addFact" class="btn">Добавить</button>
+        </div>
+        <h3>Факты</h3>
+        <ul id="factList" class="cards"></ul>
+        <h3>Итоги разговоров</h3>
+        <ul id="sumList" class="cards"></ul>
+        <h3>Заметки</h3>
+        <div class="toolbar stack">
+          <input id="noteTitle" placeholder="Заголовок" />
+          <textarea id="noteBody" rows="3" placeholder="Контекст, который стоит помнить…"></textarea>
+          <button type="button" id="addNote" class="btn">Сохранить заметку</button>
+        </div>
+        <ul id="noteList" class="cards"></ul>
+      </section>
+
+      <section id="view-profile" class="view pane">
+        <h2>О тебе</h2>
+        <p class="lead">Это видит помощник в каждом ответе — как «постоянный контекст».</p>
+        <label>Как тебя называть
+          <input id="userName" />
+        </label>
+        <label>Имя ассистента
+          <input id="assistantName" />
+        </label>
+        <label>Кто ты / что важно знать
+          <textarea id="userProfile" rows="5" placeholder="Работа, интересы, цели, ограничения…"></textarea>
+        </label>
+        <label>Как отвечать
+          <textarea id="customStyle" rows="3" placeholder="Короче / подробнее / с примерами / без воды…"></textarea>
+        </label>
+        <label>Доп. указания
+          <textarea id="extra" rows="3" placeholder="Любые постоянные правила"></textarea>
+        </label>
+        <button type="button" id="saveProfile" class="btn">Сохранить</button>
+      </section>
+
+      <section id="view-settings" class="view pane">
+        <h2>Настройки</h2>
+
+        <div class="banner accent">
+          <strong>Телефон при выключенном ПК</strong>
+          <p>
+            Ollama на выключенном компьютере не работает. Нужен облачный режим:
+            бесплатный ключ Google Gemini (один раз) + сайт в интернете.
+          </p>
+          <ol class="steps">
+            <li>Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
+            <li>Войди в Google → Create API key → скопируй</li>
+            <li>Вставь ниже и нажми «Включить облако»</li>
+          </ol>
+          <label>Ключ Gemini (бесплатно)
+            <input id="geminiKey" type="password" autocomplete="off" placeholder="AIza…" />
+          </label>
+          <button type="button" id="btnGemini" class="btn">Включить облако (для телефона)</button>
+          <p id="geminiMsg" class="ok"></p>
+          <p class="lead" style="margin-top:12px">
+            Важно: пока сайт запущен только на твоём ПК — с улицы он недоступен.
+            Чтобы заходить с телефона всегда, нужно выложить Lumina на хостинг
+            (Render / Railway) — напиши, помогу задеплоить.
+          </p>
+        </div>
+
+        <div class="banner" id="localBanner">
+          <strong>Дома на ПК — без ключа (Ollama)</strong>
+          <p>Работает только пока компьютер включён.</p>
+          <ol class="steps">
+            <li>Установи <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a></li>
+            <li>Запусти её и нажми «Скачать модель»</li>
+          </ol>
+          <div class="toolbar" style="grid-template-columns:1fr 1fr">
+            <button type="button" id="btnLocal" class="btn soft">Режим ПК</button>
+            <button type="button" id="btnPull" class="btn soft">Скачать модель</button>
+          </div>
+          <p id="localMsg" class="ok"></p>
+        </div>
+
+        <details class="advanced">
+          <summary>Дополнительно</summary>
+          <label>API base
+            <input id="apiBase" />
+          </label>
+          <label>API key
+            <input id="apiKey" type="password" autocomplete="off" />
+          </label>
+          <label>Модель
+            <input id="model" />
+          </label>
+          <div class="grid2">
+            <label>Temperature
+              <input id="temperature" type="number" min="0" max="1.5" step="0.05" />
+            </label>
+            <label>Max tokens
+              <input id="maxTokens" type="number" min="256" max="8192" step="64" />
+            </label>
+          </div>
+          <button type="button" id="saveConfig" class="btn">Сохранить</button>
+          <p id="configMsg" class="ok"></p>
+        </details>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

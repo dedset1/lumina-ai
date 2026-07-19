@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: lumina
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/status
+    envVars:
+      - key: LUMINA_MODE
+        value: gemini
+      - key: LUMINA_MODEL
+        value: gemini-2.0-flash
+      - key: LUMINA_API_BASE
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PORT
+        value: "8765"
